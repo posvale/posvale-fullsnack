@@ -206,7 +206,7 @@ linter and the type checker, and were validated visually.
 
 ## Status
 
-Pre-1.0 and moving. What is true today:
+Pre-1.0 and moving; the path to 1.0 is in [ROADMAP.md](ROADMAP.md). What is true today:
 
 - Both SPAs run on seeded in-memory repositories (one venue, a small catalog, a three-zone floor plan, six
   sellers). Switching a feature to PocketBase is a one-line change in the app's
