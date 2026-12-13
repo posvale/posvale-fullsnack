@@ -1,0 +1,26 @@
+# The contacts demo module (#2). Flat, pure-CRUD — no relations, no Go domain
+# layer (ADR-0005). The module's identity is its directory name (`contacts`);
+# `uaikit generate` reproduces the committed generated tree from this schema.
+id: uaikitcontact01
+fields:
+  - { name: name,    type: text,  required: true }
+  - { name: email,   type: email, required: true, unique: true }
+  - { name: phone,   type: tel }
+  - { name: company, type: text }
+  - name: status
+    type: select
+    required: true
+    default: lead
+    options:
+      - { value: lead,     tone: info }
+      - { value: active,   tone: success }
+      - { value: archived, tone: muted }
+  - { name: notes, type: textarea, max: 5000 }
+access:
+  list: authed
+  view: authed
+  create: authed
+  update: authed
+  delete: admin
+list:
+  columns: [name, email, company, status]

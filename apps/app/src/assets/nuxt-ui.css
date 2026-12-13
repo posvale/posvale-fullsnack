@@ -1,0 +1,16 @@
+/*
+ * Nuxt UI v4 + Tailwind v4 CSS entry.
+ *
+ * `@import "tailwindcss"` pulls Tailwind's preflight + utilities; `@import
+ * "@nuxt/ui"` layers Nuxt UI's component styles and `--ui-*` design vars on top.
+ * Imported once at app entry (main.ts), BEFORE @repo/ui/tokens.css so our brand
+ * tokens win where they overlap.
+ *
+ * Ticket 01 (design-system) only proves this compiles and renders. The actual
+ * brand re-theme (mapping tokens.css → --ui-primary / --ui-neutral) is ticket 02.
+ */
+@import "tailwindcss";
+@import "@nuxt/ui";
+/* Posvale brand → Nuxt UI theme map (design-system ticket 02). After @nuxt/ui so
+   its --ui-* overrides win; light/dark follows the shared data-theme mechanism. */
+@import "@repo/ui/nuxt-ui-theme.css";

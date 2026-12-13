@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-label="Planta de pizzería">
+  <defs>
+    <pattern id="pz-tiles" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="#e7dac4"/>
+      <rect x="0.5" y="0.5" width="79" height="79" fill="none" stroke="#d6c5a5" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="pz-brick" width="36" height="20" patternUnits="userSpaceOnUse">
+      <rect width="36" height="20" fill="#bd6244"/>
+      <rect x="1" y="1" width="34" height="18" fill="none" stroke="#963f29" stroke-width="1.6"/>
+      <line x1="18" y1="10" x2="18" y2="20" stroke="#963f29" stroke-width="1.6"/>
+      <line x1="0" y1="10" x2="18" y2="10" stroke="#963f29" stroke-width="1.6"/>
+    </pattern>
+    <linearGradient id="pz-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c6c40"/>
+      <stop offset="1" stop-color="#7b5231"/>
+    </linearGradient>
+    <radialGradient id="pz-glow" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#ffcf7a"/>
+      <stop offset="55%" stop-color="#f0913f"/>
+      <stop offset="100%" stop-color="#c1542a"/>
+    </radialGradient>
+    <radialGradient id="pz-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4a3316" stop-opacity="0.16"/>
+    </radialGradient>
+  </defs>
+
+  <!-- floor -->
+  <rect width="800" height="460" fill="url(#pz-tiles)"/>
+
+  <!-- festoon lights across the top -->
+  <g>
+    <path d="M0 26 Q100 58 200 26 T400 26 T600 26 T800 26" fill="none" stroke="#b8a37b" stroke-width="2"/>
+    <g fill="#f3d585" stroke="#c9ad6f" stroke-width="1.5">
+      <circle cx="50" cy="42" r="5"/><circle cx="150" cy="42" r="5"/>
+      <circle cx="250" cy="42" r="5"/><circle cx="350" cy="42" r="5"/>
+      <circle cx="450" cy="42" r="5"/><circle cx="550" cy="42" r="5"/>
+      <circle cx="650" cy="42" r="5"/><circle cx="750" cy="42" r="5"/>
+    </g>
+  </g>
+
+  <!-- bar counter (left) -->
+  <g>
+    <rect x="26" y="150" width="66" height="236" rx="12" fill="url(#pz-wood)" stroke="#5c3c21" stroke-width="3"/>
+    <rect x="34" y="158" width="50" height="220" rx="8" fill="none" stroke="#8a5f38" stroke-width="2" opacity="0.6"/>
+    <g fill="#8a5a34" stroke="#5c3c21" stroke-width="2.5">
+      <circle cx="118" cy="180" r="15"/><circle cx="118" cy="238" r="15"/>
+      <circle cx="118" cy="296" r="15"/><circle cx="118" cy="354" r="15"/>
+    </g>
+  </g>
+
+  <!-- wood-fired oven (top-right) -->
+  <g>
+    <rect x="628" y="150" width="150" height="60" rx="10" fill="url(#pz-wood)" stroke="#5c3c21" stroke-width="3"/>
+    <circle cx="703" cy="118" r="74" fill="url(#pz-brick)" stroke="#7e3620" stroke-width="4"/>
+    <circle cx="703" cy="118" r="74" fill="#000000" opacity="0.05"/>
+    <path d="M668 150 a35 30 0 0 1 70 0 z" fill="#241310"/>
+    <ellipse cx="703" cy="140" rx="30" ry="13" fill="url(#pz-glow)"/>
+    <path d="M695 138 q4 -12 8 -3 q4 -11 8 2 q-8 8 -16 1z" fill="#ffd27a" opacity="0.9"/>
+    <circle cx="703" cy="70" r="7" fill="#8a5f38"/>
+  </g>
+
+  <!-- olive plants -->
+  <g>
+    <circle cx="130" cy="418" r="12" fill="#7d5330"/>
+    <circle cx="130" cy="404" r="20" fill="#4f9163"/>
+    <circle cx="118" cy="410" r="12" fill="#3f7d54"/>
+    <circle cx="144" cy="410" r="12" fill="#5aa06f"/>
+  </g>
+  <g>
+    <circle cx="700" cy="410" r="12" fill="#7d5330"/>
+    <circle cx="700" cy="396" r="20" fill="#4f9163"/>
+    <circle cx="688" cy="402" r="12" fill="#3f7d54"/>
+    <circle cx="714" cy="402" r="12" fill="#5aa06f"/>
+  </g>
+
+  <!-- entrance mat -->
+  <g>
+    <rect x="326" y="410" width="150" height="36" rx="7" fill="#c39a63" stroke="#a37f4a" stroke-width="2"/>
+    <text x="401" y="434" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="2" fill="#6d4a24" text-anchor="middle">BENVENUTI</text>
+  </g>
+
+  <!-- pizzeria sign near the oven -->
+  <text x="703" y="232" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="3" fill="#8a5a34" text-anchor="middle" opacity="0.8">FORNO</text>
+
+  <!-- vignette -->
+  <rect width="800" height="460" fill="url(#pz-vig)"/>
+</svg>

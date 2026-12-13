@@ -1,0 +1,6 @@
+# uaikit app schema (ADR-0002, schema-first). `uaikit generate` reads this file
+# and every modules/<m>/schema.yaml, then emits the migrations, TypeScript
+# types, and Vue views under the generated ownership zones (#18). This is the
+# source of truth the committed generated tree is reproduced from.
+name: uaikit
+roles: [admin, member]

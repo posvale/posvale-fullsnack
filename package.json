@@ -1,0 +1,34 @@
+{
+  "name": "posvale",
+  "private": true,
+  "description": "Posvale: a point-of-sale system for restaurants and bars. Vue 3 front office and backoffice, a Go + PocketBase server and a Tauri desktop shell.",
+  "license": "AGPL-3.0-only",
+  "author": "Marcos Juan",
+  "homepage": "https://github.com/posvale/posvale-fullsnack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/posvale/posvale-fullsnack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/posvale/posvale-fullsnack/issues"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "bundle": "turbo run bundle",
+    "release": "turbo run build && turbo run bundle",
+    "dev": "node tooling/scripts/dev.mjs",
+    "test": "node --test tooling/scripts/*.test.mjs",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,vue,md}\"",
+    "check-types": "turbo run check-types"
+  },
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "turbo": "^2.10.5",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

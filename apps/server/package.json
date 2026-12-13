@@ -1,0 +1,18 @@
+{
+  "name": "server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "author": "Marcos Juan",
+  "homepage": "https://github.com/posvale/posvale-fullsnack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/posvale/posvale-fullsnack.git",
+    "directory": "apps/server"
+  },
+  "description": "Go + PocketBase backend: embeds the SPA (self-host deployable) and runs as the Tauri sidecar.",
+  "scripts": {
+    "sync-web": "node ../../tooling/scripts/sync-web-dist.mjs",
+    "build": "node ../../tooling/scripts/build-server.mjs"
+  }
+}

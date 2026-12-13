@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "served-origin",
+  "description": "The SPA is served by the Go sidecar over http://127.0.0.1:<ephemeral-port>. This grants that remote origin IPC access so the served page can call native commands (native_ping). 127.0.0.1 and localhost are distinct origins; the pattern must match whatever the webview navigates to, and `*` covers the ephemeral port.",
+  "windows": ["main"],
+  "remote": {
+    "urls": ["http://127.0.0.1:*/*"]
+  },
+  "permissions": ["core:default", "allow-native-ping"]
+}

@@ -1,0 +1,162 @@
+/*
+ * Posvale brand → Nuxt UI v4 theme map (design-system ticket 02).
+ *
+ * The brand is FIXED (tokens.css, validated by the approved prototypes); Nuxt UI
+ * bends to it. This file re-points Nuxt UI's design tokens at the Posvale palette:
+ *   - the primary color ramp  → herb-green
+ *   - the neutral color ramp  → warm neutrals
+ *   - the semantic --ui-* vars (bg / text / border / primary / error / warning)
+ *     → the exact tokens.css surfaces, per theme.
+ *
+ * LIGHT/DARK follows the SAME mechanism as tokens.css — NOT Nuxt UI's `.dark`
+ * class. Verified safe: Nuxt UI v4 components read color only from the `--ui-*`
+ * vars (the only `dark:` utilities in the library are block/hidden visibility
+ * toggles, no color), so keying the vars off `[data-theme]` + `prefers-color-scheme`
+ * fully themes them without a class and without touching lib/theme.ts.
+ *
+ * Import order (both apps): `@import "tailwindcss"` → `@import "@nuxt/ui"` →
+ * THIS FILE → `@repo/ui/tokens.css`. Must come AFTER @nuxt/ui so these overrides win.
+ *
+ * Colors are copied verbatim from tokens.css — do not invent shades here; if the
+ * brand changes, change tokens.css and mirror it here.
+ */
+
+/* ── Color ramps (theme-independent; each theme picks different stops) ───────── */
+:root {
+  /* Herb-green primary. Light primary = 600 (#12715a), dark primary = 400
+     (#33b88c) — the two --accent values from tokens.css. */
+  --ui-color-primary-50: #e7f4ef;
+  --ui-color-primary-100: #c6e6da;
+  --ui-color-primary-200: #9dd6c1;
+  --ui-color-primary-300: #6ac2a4;
+  --ui-color-primary-400: #33b88c;
+  --ui-color-primary-500: #1a8f6f;
+  --ui-color-primary-600: #12715a;
+  --ui-color-primary-700: #105c4a;
+  --ui-color-primary-800: #11493c;
+  --ui-color-primary-900: #103c33;
+  --ui-color-primary-950: #07241d;
+
+  /* Warm neutrals. Light surfaces live at the 50–300 end, dark surfaces at
+     800–950; text uses the opposite end per theme. Anchored on tokens.css:
+     50≈--panel, 100≈--panel-2, 200≈--bg, 800≈dark --panel, 900≈dark --bg. */
+  --ui-color-neutral-50: #faf8f4;
+  --ui-color-neutral-100: #f2efe9;
+  --ui-color-neutral-200: #e6e1d8;
+  --ui-color-neutral-300: #d5cec1;
+  --ui-color-neutral-400: #b3aa9a;
+  --ui-color-neutral-500: #8a8173;
+  --ui-color-neutral-600: #6b6456;
+  --ui-color-neutral-700: #4b463c;
+  --ui-color-neutral-800: #322e28;
+  --ui-color-neutral-900: #211e1a;
+  --ui-color-neutral-950: #161311;
+
+  /* Corner radius: keep Nuxt UI's default (0.25rem), the less
+     rounded look. We do NOT override --ui-radius. The
+     bespoke scoped screens keep their own tokens.css --radius; this is only the
+     Nuxt UI component layer. */
+}
+
+/* ── Light theme (default) ──────────────────────────────────────────────────── */
+:root {
+  --ui-bg: #fbfaf7; /* --panel */
+  --ui-bg-muted: #f2efe9; /* --panel-2 */
+  --ui-bg-elevated: #fbfaf7; /* --panel — menus/popovers */
+  --ui-bg-accented: #e9e5de; /* --bg — hover/active fills */
+  --ui-bg-inverted: #211e19; /* --ink */
+
+  --ui-border: #ded8ce; /* --line */
+  --ui-border-muted: #e6e1d8;
+  --ui-border-accented: #cfc8bb; /* --line-strong */
+  --ui-border-inverted: #211e19;
+
+  --ui-text-dimmed: #9a9488; /* --faint */
+  --ui-text-muted: #726c62; /* --muted */
+  --ui-text-toned: #3f3a31;
+  --ui-text: #211e19; /* --ink */
+  --ui-text-highlighted: #211e19;
+  --ui-text-inverted: #fbfaf7;
+
+  --ui-primary: #12715a; /* --accent (light) */
+  --ui-error: #b23a2e; /* --danger (light) */
+  --ui-warning: #b57a1e; /* --warn (light) */
+}
+
+/* Dark values, shared by the OS-default (no data-theme) and the explicit toggle.
+   Defined as a reusable block via both selectors below. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ui-bg: #211e1a; /* --panel (dark) — component base surface, pops off body */
+    --ui-bg-muted: #1a1714; /* --panel-2 (dark) — recessed */
+    --ui-bg-elevated: #2a251f; /* slightly raised — menus/popovers */
+    --ui-bg-accented: #322e28; /* --line (dark) — hover/active fills */
+    --ui-bg-inverted: #f1ece3;
+
+    --ui-border: #322e28; /* --line (dark) */
+    --ui-border-muted: #2a2620;
+    --ui-border-accented: #3d382f; /* --line-strong (dark) */
+    --ui-border-inverted: #f1ece3;
+
+    --ui-text-dimmed: #756f64; /* --faint (dark) */
+    --ui-text-muted: #a49d90; /* --muted (dark) */
+    --ui-text-toned: #d8d2c7;
+    --ui-text: #f1ece3; /* --ink (dark) */
+    --ui-text-highlighted: #ffffff;
+    --ui-text-inverted: #161311;
+
+    --ui-primary: #33b88c; /* --accent (dark) */
+    --ui-error: #e0705f; /* --danger (dark) */
+    --ui-warning: #d3a24e; /* --warn (dark) */
+  }
+}
+
+/* Explicit light toggle re-asserts light over an OS-dark preference. */
+:root[data-theme="light"] {
+  --ui-bg: #fbfaf7;
+  --ui-bg-muted: #f2efe9;
+  --ui-bg-elevated: #f2efe9;
+  --ui-bg-accented: #e9e5de;
+  --ui-bg-inverted: #211e19;
+
+  --ui-border: #ded8ce;
+  --ui-border-muted: #e6e1d8;
+  --ui-border-accented: #cfc8bb;
+  --ui-border-inverted: #211e19;
+
+  --ui-text-dimmed: #9a9488;
+  --ui-text-muted: #726c62;
+  --ui-text-toned: #3f3a31;
+  --ui-text: #211e19;
+  --ui-text-highlighted: #211e19;
+  --ui-text-inverted: #fbfaf7;
+
+  --ui-primary: #12715a;
+  --ui-error: #b23a2e;
+  --ui-warning: #b57a1e;
+}
+
+/* Explicit dark toggle. */
+:root[data-theme="dark"] {
+  --ui-bg: #211e1a;
+  --ui-bg-muted: #1a1714;
+  --ui-bg-elevated: #2a251f;
+  --ui-bg-accented: #322e28;
+  --ui-bg-inverted: #f1ece3;
+
+  --ui-border: #322e28;
+  --ui-border-muted: #2a2620;
+  --ui-border-accented: #3d382f;
+  --ui-border-inverted: #f1ece3;
+
+  --ui-text-dimmed: #756f64;
+  --ui-text-muted: #a49d90;
+  --ui-text-toned: #d8d2c7;
+  --ui-text: #f1ece3;
+  --ui-text-highlighted: #ffffff;
+  --ui-text-inverted: #161311;
+
+  --ui-primary: #33b88c;
+  --ui-error: #e0705f;
+  --ui-warning: #d3a24e;
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalPassThroughEnv": ["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".vitepress/dist/**"]
+    },
+    "server#build": {
+      "dependsOn": ["app#build"],
+      "outputs": ["web/dist/**", "bin/**"]
+    },
+    "desktop#bundle": {
+      "dependsOn": ["server#build"],
+      "outputs": ["src-tauri/binaries/**", "src-tauri/target/release/bundle/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

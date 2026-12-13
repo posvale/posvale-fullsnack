@@ -1,0 +1,196 @@
+/*
+ * Backoffice theming — the whole-app reskin to the dashboard-vue template look
+ * (green primary + zinc neutrals). Wayfinder shell-swap ticket #9.
+ *
+ * `@import "tailwindcss"` pulls Tailwind's preflight + utilities; `@import
+ * "@nuxt/ui"` layers Nuxt UI's component styles and `--ui-*` design vars on top.
+ *
+ * This file used to `@import "@repo/ui/nuxt-ui-theme.css"` (the herb-green brand
+ * map). That shared file is now BYPASSED here and left untouched, so the
+ * FRONTOFFICE (apps/app, which imports it directly) keeps herb-green and can't
+ * regress. The reskin is backoffice-local and has two parts:
+ *
+ *   §A  template-default semantic --ui-* surfaces, keyed on `[data-theme]` +
+ *       `prefers-color-scheme` — NOT Nuxt UI's default `.dark` class. Our
+ *       appearance control (shell/useAppearance.ts) stamps `data-theme` on
+ *       <html>, matching the mechanism @repo/ui/tokens.css already speaks.
+ *
+ *   §B  the SHIM — repoints the Posvale brand var *names* (--accent, --panel, …)
+ *       onto the --ui-* surfaces, so the ~700 `var(--brand)` reads across the 24
+ *       bespoke scoped-CSS screens reskin UNTOUCHED. Literal removal of the var
+ *       names (screens → U* / raw --ui-*) is the design-system bulk-migration
+ *       follow-on, out of scope here.
+ *
+ * The green/zinc ramps themselves come from vite.config's
+ * `ui({ ui: { colors: { primary: 'green', neutral: 'zinc' } } })`; below we only
+ * bind the semantic surfaces to those ramps, per theme.
+ *
+ * Import order (main.ts): `@repo/ui/tokens.css` FIRST (base reset + shape/effect
+ * tokens + the now-superseded brand colors), then THIS file — so §B wins over
+ * tokens.css's own brand-color definitions at equal specificity.
+ */
+/* `theme(static)` force-emits every Tailwind/@nuxt-ui `@theme` var to :root —
+   including the `--ui-color-primary-*` (green) and `--ui-color-neutral-*` (zinc)
+   ramps that §A/§B reference through plain CSS `var()` (not utility classes), so
+   Tailwind's usage-based tree-shaking can't drop them. This is the same switch
+   the dashboard-vue template uses. */
+@import "tailwindcss" theme(static);
+@import "@nuxt/ui";
+
+/* ── Color ramps · primary → Tailwind green, neutral → Tailwind zinc ───────────
+ * Nuxt UI reads `--ui-color-primary-*` / `--ui-color-neutral-*` for both the
+ * semantic surfaces (§A) and its own component internals (rings, variants). It
+ * does NOT synthesise these from the vite `colors` config, so — like the shared
+ * theme file this replaces — we bind them explicitly, here onto Tailwind's stock
+ * green/zinc OKLCH ramps (emitted to :root by `theme(static)` above). Swap green
+ * → another Tailwind hue in one place to re-primary the whole backoffice. */
+:root {
+  --ui-color-primary-50: var(--color-green-50);
+  --ui-color-primary-100: var(--color-green-100);
+  --ui-color-primary-200: var(--color-green-200);
+  --ui-color-primary-300: var(--color-green-300);
+  --ui-color-primary-400: var(--color-green-400);
+  --ui-color-primary-500: var(--color-green-500);
+  --ui-color-primary-600: var(--color-green-600);
+  --ui-color-primary-700: var(--color-green-700);
+  --ui-color-primary-800: var(--color-green-800);
+  --ui-color-primary-900: var(--color-green-900);
+  --ui-color-primary-950: var(--color-green-950);
+
+  --ui-color-neutral-50: var(--color-zinc-50);
+  --ui-color-neutral-100: var(--color-zinc-100);
+  --ui-color-neutral-200: var(--color-zinc-200);
+  --ui-color-neutral-300: var(--color-zinc-300);
+  --ui-color-neutral-400: var(--color-zinc-400);
+  --ui-color-neutral-500: var(--color-zinc-500);
+  --ui-color-neutral-600: var(--color-zinc-600);
+  --ui-color-neutral-700: var(--color-zinc-700);
+  --ui-color-neutral-800: var(--color-zinc-800);
+  --ui-color-neutral-900: var(--color-zinc-900);
+  --ui-color-neutral-950: var(--color-zinc-950);
+}
+
+/* ── §A · template-default semantic --ui-* (green primary + zinc neutrals) ──────
+ * Re-keyed off `[data-theme]` + OS preference (Nuxt UI's defaults key dark off a
+ * `.dark` class we never set). Values mirror Nuxt UI v4's stock light/dark
+ * surface mapping, expressed through the zinc/green ramps so a palette change in
+ * vite.config flows through automatically. */
+
+/* Light — default, and the explicit light toggle re-asserting over OS-dark. */
+:root,
+:root[data-theme="light"] {
+  --ui-bg: var(--color-white);
+  --ui-bg-muted: var(--ui-color-neutral-50);
+  --ui-bg-elevated: var(--ui-color-neutral-100);
+  --ui-bg-accented: var(--ui-color-neutral-200);
+  --ui-bg-inverted: var(--ui-color-neutral-900);
+
+  --ui-border: var(--ui-color-neutral-200);
+  --ui-border-muted: var(--ui-color-neutral-100);
+  --ui-border-accented: var(--ui-color-neutral-300);
+  --ui-border-inverted: var(--ui-color-neutral-900);
+
+  --ui-text-dimmed: var(--ui-color-neutral-400);
+  --ui-text-muted: var(--ui-color-neutral-500);
+  --ui-text-toned: var(--ui-color-neutral-600);
+  --ui-text: var(--ui-color-neutral-700);
+  --ui-text-highlighted: var(--ui-color-neutral-900);
+  --ui-text-inverted: var(--color-white);
+
+  --ui-primary: var(--ui-color-primary-500);
+  --ui-success: var(--color-green-500);
+  --ui-warning: var(--color-yellow-500);
+  --ui-error: var(--color-red-500);
+}
+
+/* Dark — OS-preference default (no explicit choice) … */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ui-bg: var(--ui-color-neutral-900);
+    --ui-bg-muted: var(--ui-color-neutral-800);
+    --ui-bg-elevated: var(--ui-color-neutral-800);
+    --ui-bg-accented: var(--ui-color-neutral-700);
+    --ui-bg-inverted: var(--color-white);
+
+    --ui-border: var(--ui-color-neutral-800);
+    --ui-border-muted: var(--ui-color-neutral-800);
+    --ui-border-accented: var(--ui-color-neutral-700);
+    --ui-border-inverted: var(--color-white);
+
+    --ui-text-dimmed: var(--ui-color-neutral-500);
+    --ui-text-muted: var(--ui-color-neutral-400);
+    --ui-text-toned: var(--ui-color-neutral-300);
+    --ui-text: var(--ui-color-neutral-200);
+    --ui-text-highlighted: var(--color-white);
+    --ui-text-inverted: var(--ui-color-neutral-900);
+
+    --ui-primary: var(--ui-color-primary-400);
+    --ui-success: var(--color-green-400);
+    --ui-warning: var(--color-yellow-400);
+    --ui-error: var(--color-red-400);
+  }
+}
+
+/* … and the explicit dark toggle. */
+:root[data-theme="dark"] {
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: var(--ui-color-neutral-800);
+  --ui-bg-elevated: var(--ui-color-neutral-800);
+  --ui-bg-accented: var(--ui-color-neutral-700);
+  --ui-bg-inverted: var(--color-white);
+
+  --ui-border: var(--ui-color-neutral-800);
+  --ui-border-muted: var(--ui-color-neutral-800);
+  --ui-border-accented: var(--ui-color-neutral-700);
+  --ui-border-inverted: var(--color-white);
+
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-text-muted: var(--ui-color-neutral-400);
+  --ui-text-toned: var(--ui-color-neutral-300);
+  --ui-text: var(--ui-color-neutral-200);
+  --ui-text-highlighted: var(--color-white);
+  --ui-text-inverted: var(--ui-color-neutral-900);
+
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-success: var(--color-green-400);
+  --ui-warning: var(--color-yellow-400);
+  --ui-error: var(--color-red-400);
+}
+
+/* ── §B · the SHIM — Posvale brand var names → --ui-* surfaces ──────────────────
+ * Theme-INDEPENDENT: each brand var points at a --ui-* surface that already
+ * self-themes via §A, so one block covers light + dark. `:root` handles the
+ * default/OS state; `:root[data-theme]` (attribute present) matches the explicit
+ * toggle and outweighs tokens.css's own `:root[data-theme="…"]` brand colors —
+ * this file is imported after tokens.css, so at equal specificity it wins.
+ *
+ * Mapping per ticket #4's table. --accent-soft/--danger-soft are derived tints;
+ * --accent-ink is on-primary text (white on the green fill in both themes).
+ * --success (read by SchemaFieldRow.vue but never defined in tokens.css — a
+ * latent undefined-var bug) is finally given a value here. */
+:root,
+:root[data-theme] {
+  --bg: var(--ui-bg-accented); /* brand --bg = hover/active fills */
+  --panel: var(--ui-bg);
+  --panel-2: var(--ui-bg-muted);
+  --ink: var(--ui-text-highlighted);
+  --muted: var(--ui-text-muted);
+  --faint: var(--ui-text-dimmed);
+  --line: var(--ui-border);
+  --line-strong: var(--ui-border-accented);
+  --accent: var(--ui-primary);
+  --accent-ink: var(--color-white);
+  --accent-soft: color-mix(in oklch, var(--ui-primary) 14%, transparent);
+  --danger: var(--ui-error);
+  --danger-soft: color-mix(in oklch, var(--ui-error) 14%, transparent);
+  --success: var(--ui-success); /* fixes the latent undefined-var bug */
+}
+
+/* Shell canvas. tokens.css paints `body { background: var(--bg) }`, but the shim
+ * above repurposes brand `--bg` as the hover/active fill (--ui-bg-accented,
+ * zinc-700 in dark) — too light for the page behind the sidebar/panels. Repaint
+ * the body with the base surface (--ui-bg: zinc-900 dark / white light) so the
+ * canvas reads as the darkest 900 shade, without disturbing the --bg fills. */
+body {
+  background: var(--ui-bg);
+}

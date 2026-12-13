@@ -1,0 +1,145 @@
+/*
+ * Posvale design tokens — the one brand shared by both SPAs (touch frontoffice
+ * and desktop backoffice). Warm neutrals + herb-green accent, both themes.
+ *
+ * Shared by both apps so they inherit one palette. The viewer's OS preference drives the default; a `data-theme`
+ * attribute on <html> (set by the theme toggle) overrides it in both directions.
+ *
+ * Import once, at app entry:  import "@repo/ui/tokens.css";
+ */
+
+:root {
+  /* Native controls (checkboxes, scrollbars, date pickers) follow the active
+     theme instead of the browser's light default — otherwise an unchecked
+     checkbox paints bright white over a dark panel. */
+  color-scheme: light;
+
+  --bg: #e9e5de;
+  --panel: #fbfaf7;
+  --panel-2: #f2efe9;
+  --ink: #211e19;
+  --muted: #726c62;
+  --faint: #9a9488;
+  --line: #ded8ce;
+  --line-strong: #cfc8bb;
+  --accent: #12715a;
+  --accent-ink: #ffffff;
+  --accent-soft: #ddebe3;
+  --danger: #b23a2e;
+  --danger-soft: #f1dedb;
+  --warn: #b57a1e;
+  --warn-soft: #f3e6ce;
+  --sidebar: #f4f1eb;
+
+  --radius: 12px;
+  --radius-sm: 9px;
+  --tap: 0 1px 0 rgba(0, 0, 0, 0.03);
+  --shadow:
+    0 1px 0 rgba(33, 30, 25, 0.04), 0 12px 30px -18px rgba(33, 30, 25, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #161311;
+    --panel: #211e1a;
+    --panel-2: #1a1714;
+    --ink: #f1ece3;
+    --muted: #a49d90;
+    --faint: #756f64;
+    --line: #322e28;
+    --line-strong: #3d382f;
+    --accent: #33b88c;
+    --accent-ink: #0b1f18;
+    --accent-soft: #16322734;
+    --danger: #e0705f;
+    --danger-soft: #3a211e;
+    --warn: #d3a24e;
+    --warn-soft: #2e2718;
+    --sidebar: #1c1915;
+    --shadow:
+      0 1px 0 rgba(0, 0, 0, 0.2), 0 18px 36px -20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #e9e5de;
+  --panel: #fbfaf7;
+  --panel-2: #f2efe9;
+  --ink: #211e19;
+  --muted: #726c62;
+  --faint: #9a9488;
+  --line: #ded8ce;
+  --line-strong: #cfc8bb;
+  --accent: #12715a;
+  --accent-ink: #ffffff;
+  --accent-soft: #ddebe3;
+  --danger: #b23a2e;
+  --danger-soft: #f1dedb;
+  --warn: #b57a1e;
+  --warn-soft: #f3e6ce;
+  --sidebar: #f4f1eb;
+  --shadow:
+    0 1px 0 rgba(33, 30, 25, 0.04), 0 12px 30px -18px rgba(33, 30, 25, 0.35);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #161311;
+  --panel: #211e1a;
+  --panel-2: #1a1714;
+  --ink: #f1ece3;
+  --muted: #a49d90;
+  --faint: #756f64;
+  --line: #322e28;
+  --line-strong: #3d382f;
+  --accent: #33b88c;
+  --accent-ink: #0b1f18;
+  --accent-soft: #16322734;
+  --danger: #e0705f;
+  --danger-soft: #3a211e;
+  --warn: #d3a24e;
+  --warn-soft: #2e2718;
+  --sidebar: #1c1915;
+  --shadow:
+    0 1px 0 rgba(0, 0, 0, 0.2), 0 18px 36px -20px rgba(0, 0, 0, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+  }
+}

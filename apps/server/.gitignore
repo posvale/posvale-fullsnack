@@ -1,0 +1,14 @@
+# The SPA bundle Vite emits here is a build artifact (the repo-root .gitignore
+# already drops any `dist`). But //go:embed all:dist needs the directory to
+# exist with at least one file, or the package won't compile in a fresh
+# checkout before the SPA has been built. So: re-include the dir, ignore its
+# built contents, keep the committed placeholder.
+!/web/dist/
+/web/dist/*
+!/web/dist/.gitkeep
+
+# Self-host server binary — build artifact from the #6 pipeline (`pnpm build`).
+/bin/
+
+# PocketBase runtime data (created next to the binary when run standalone).
+/pb_data/
