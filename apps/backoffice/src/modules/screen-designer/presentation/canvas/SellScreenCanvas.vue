@@ -304,10 +304,13 @@ function flex(span: number): Record<string, string> {
 .device {
   /* Carve-out (wayfinder shell-swap #9 §8): this preview simulates the
      FRONTOFFICE touch sell-screen, so its surfaces are pinned to the herb-green
-     frontoffice palette (light) — bypassing the backoffice brand→--ui-* shim —
+     frontoffice palette — bypassing the backoffice brand→--ui-* shim —
      to stay brand-faithful to the real terminal instead of repainting it in the
      backoffice's green/zinc reskin. The accent surfaces below intentionally
-     still follow the shim (only bg/panel are the device's own ground). */
+     still follow the shim (only bg/panel are the device's own ground). The
+     ink/line vars DO follow the shim (light ink in dark), so the ground must
+     flip with the theme too (dark override below) or the preview renders light
+     text on a light screen. */
   --screen-bg: #e9e5de; /* frontoffice --bg */
   --screen-panel: #fbfaf7; /* frontoffice --panel */
   background: var(--screen-panel);
@@ -315,6 +318,10 @@ function flex(span: number): Record<string, string> {
   box-shadow: var(--shadow);
   border: 1px solid var(--line-strong);
   overflow: hidden;
+}
+:root[data-theme="dark"] .device {
+  --screen-bg: #161311; /* frontoffice dark --bg */
+  --screen-panel: #211e1a; /* frontoffice dark --panel */
 }
 .device.desktop {
   width: 1180px;
