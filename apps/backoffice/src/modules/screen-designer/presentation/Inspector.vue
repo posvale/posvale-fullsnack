@@ -440,6 +440,9 @@ function onFamilyChange(e: Event): void {
   font-weight: 700;
 }
 .insp-comp .fixed {
+  /* Tailwind (Nuxt UI) ships a global `.fixed { position: fixed }` utility that
+     this badge's class name collides with; pin it back into the flex row. */
+  position: static;
   margin-left: auto;
   font-size: 10px;
   font-weight: 700;
